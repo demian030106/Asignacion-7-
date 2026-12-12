@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulario con CSS Grid</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      font-family: 'Segoe UI', Arial, sans-serif;
+    }
+
+    body {
+      background-color: #e8f6fb;
+    }
+
+    .grid-container {
+      display: grid;
+      height: 100vh;
+      width: 100vw;
+      gap: 12px;
+      padding: 12px;
+      grid-template-columns: 1fr 3fr;
+      grid-template-rows: auto auto 1fr 1fr auto;
+      grid-template-areas:
+      "header header"
+      "nav nav"
+      "aside content"
+      "aside section"
+      "footer footer";
+    }
+
+    .grid-container > div {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 1.8rem;
+      font-weight: 600;
+      border-radius: 10px;
+      letter-spacing: 0.5px;
+      text-align: center;
+      padding: 10px;
+    }
+
+    .header {
+      grid-area: header;
+      background-color: #b78f49;
+    }
+
+    .nav {
+      grid-area: nav;
+      background-color: #e1c629;
+    }
+
+    .aside {
+      grid-area: aside;
+      background-color: #23b30c;
+      color: #1b3a2b;
+    }
+
+    .content {
+      grid-area: content;
+      background-color: #921212;
+    }
+
+    .section {
+      grid-area: section;
+      background-color: #0b4f8a;
+    }
+
+    .footer {
+      grid-area: footer;
+      background-color: #2014d0;
+    }
+
+    @media (max-width: 700px) {
+      .grid-container {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto auto auto auto;
+        grid-template-areas:
+        "header"
+        "nav"
+        "aside"
+        "content"
+        "section"
+        "footer";
+      }
+      .grid-container > div {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="grid-container">
+  <div class="header">Header</div>
+  <div class="nav">Navigation</div>
+  <div class="aside">Aside</div>
+  <div class="content">Content</div>
+  <div class="section">Section</div>
+  <div class="footer">Footer</div>
+</div>
+
+</body>
+</html>
